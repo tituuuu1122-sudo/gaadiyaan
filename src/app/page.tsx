@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Search, ArrowRight } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import CarCard from "@/components/CarCard";
@@ -16,14 +17,18 @@ export default async function HomePage() {
     .eq("is_featured", true)
     .neq("status", "sold")
     .order("created_at", { ascending: false })
-    .limit(6);
+    .limit(8);
 
   const cars = (featured ?? []) as Car[];
 
   return (
     <div>
-      <section className="relative px-4 md:px-8 py-24 md:py-36 flex flex-col items-center text-center overflow-hidden bg-ink">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#1a1a1a] via-ink to-black opacity-80"></div>
+      <section className="relative px-4 md:px-8 py-24 md:py-48 flex flex-col items-center text-center overflow-hidden bg-ink">
+        <div className="absolute inset-0 z-0">
+          <Image src="/hero-car.png" alt="Premium luxury car" fill priority className="object-cover object-center opacity-70" />
+        </div>
+        <div className="absolute inset-0 z-0 bg-gradient-to-b from-ink/20 via-ink/60 to-ink"></div>
+        <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-ink/30 to-ink/80"></div>
         
         <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
           <span className="px-4 py-1.5 mb-8 text-[11px] font-bold tracking-[0.2em] text-amber uppercase bg-amber/10 border border-amber/20 rounded-full">
@@ -73,7 +78,7 @@ export default async function HomePage() {
             <p className="text-ink/50 font-medium">No featured vehicles currently available.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
             {cars.map((car) => (
               <CarCard key={car.id} car={car} />
             ))}

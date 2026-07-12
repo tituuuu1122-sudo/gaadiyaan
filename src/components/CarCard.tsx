@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Star } from "lucide-react";
@@ -11,14 +13,14 @@ export default function CarCard({ car }: { car: Car }) {
   return (
     <Link
       href={`/inventory/${car.id}`}
-      className="rounded-[20px] overflow-hidden flex flex-col bg-white border border-paperDark/60 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 group"
+      className="rounded-2xl overflow-hidden flex flex-col bg-white border border-paperDark/60 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 group"
     >
-      <div className="relative h-56 bg-paperDark overflow-hidden">
+      <div className="relative h-44 bg-paperDark overflow-hidden">
         <Image
           src={primaryImage(car)}
           alt={`${car.brand} ${car.model}`}
           fill
-          sizes="(max-width: 768px) 100vw, 33vw"
+          sizes="(max-width: 768px) 100vw, 25vw"
           className="object-cover group-hover:scale-105 transition-transform duration-500"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
@@ -36,28 +38,30 @@ export default function CarCard({ car }: { car: Car }) {
           </div>
         </div>
       </div>
-      <div className="p-5 flex-1 flex flex-col gap-3">
+      <div className="p-4 flex-1 flex flex-col gap-2">
         <div>
-          <h3 className="font-display font-bold text-xl leading-tight text-ink group-hover:text-amber transition-colors">
+          <h3 className="font-display font-bold text-lg leading-tight text-ink group-hover:text-amber transition-colors line-clamp-1">
             {car.brand} {car.model}
           </h3>
-          <p className="text-sm text-ink/50 mt-1 font-medium">
+          <p className="text-xs text-ink/50 font-medium truncate mt-0.5">
             {car.variant} · {car.year}
           </p>
         </div>
         
-        <div className="flex items-center justify-between mt-auto pt-2">
-          <span className="text-2xl font-bold font-display text-ink tracking-tight">{formatPrice(car.price)}</span>
-          <span className="text-sm font-medium text-ink/40">{formatKm(car.mileage_km)}</span>
+        <div className="flex items-center justify-between mt-auto pt-1">
+          <span className="text-xl font-bold font-display text-ink tracking-tight">{formatPrice(car.price)}</span>
+          <span className="text-xs font-medium text-ink/40">{formatKm(car.mileage_km)}</span>
         </div>
         
-        <div className="flex flex-wrap gap-2 mt-2">
-          <span className="text-[11px] uppercase tracking-wider px-2.5 py-1.5 rounded-md bg-paperDark/60 text-ink/70 font-semibold">{cap(car.fuel_type)}</span>
-          <span className="text-[11px] uppercase tracking-wider px-2.5 py-1.5 rounded-md bg-paperDark/60 text-ink/70 font-semibold">{cap(car.transmission)}</span>
+        <div className="flex flex-wrap items-center gap-1.5 mt-1 text-[10px] uppercase tracking-[0.05em] text-ink/50 font-bold">
+          <span>{cap(car.fuel_type)}</span>
+          <span className="w-1 h-1 rounded-full bg-ink/20"></span>
+          <span>{cap(car.transmission)}</span>
           {car.location_city && (
-            <span className="text-[11px] uppercase tracking-wider px-2.5 py-1.5 rounded-md bg-paperDark/60 text-ink/70 font-semibold flex items-center gap-1">
-              <MapPin size={11} strokeWidth={2.5} /> {car.location_city}
-            </span>
+            <>
+              <span className="w-1 h-1 rounded-full bg-ink/20"></span>
+              <span className="flex items-center gap-0.5"><MapPin size={10} strokeWidth={2.5} /> {car.location_city}</span>
+            </>
           )}
         </div>
         

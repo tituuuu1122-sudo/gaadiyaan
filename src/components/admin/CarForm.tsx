@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { FUEL_TYPES, TRANSMISSIONS, BODY_TYPES, STATUSES } from "@/lib/constants";
+import { FUEL_TYPES, TRANSMISSIONS, BODY_TYPES, STATUSES, POPULAR_BRANDS, POPULAR_COLORS, POPULAR_CITIES } from "@/lib/constants";
 import { cap } from "@/lib/utils";
 import type { Car } from "@/lib/types";
 import ImageUploader from "./ImageUploader";
@@ -69,12 +69,15 @@ export default function CarForm({
   return (
     <form onSubmit={handleSubmit} className="rounded-xl p-5 md:p-7 bg-white border border-paperDark max-w-2xl">
       <div className="grid grid-cols-2 gap-3">
-        <Field label="Brand"><input value={form.brand} onChange={(e) => set("brand", e.target.value)} className="input" /></Field>
-        <Field label="Model"><input value={form.model} onChange={(e) => set("model", e.target.value)} className="input" /></Field>
-        <Field label="Variant"><input value={form.variant} onChange={(e) => set("variant", e.target.value)} className="input" /></Field>
-        <Field label="Year"><input type="number" value={form.year} onChange={(e) => set("year", parseInt(e.target.value || "0", 10))} className="input" /></Field>
-        <Field label="Price (₹ Lakhs)"><input type="number" step="0.01" value={form.price} onChange={(e) => set("price", parseFloat(e.target.value || "0"))} className="input" /></Field>
-        <Field label="Mileage (km)"><input type="number" value={form.mileage_km} onChange={(e) => set("mileage_km", parseInt(e.target.value || "0", 10))} className="input" /></Field>
+        <Field label="Brand">
+          <input list="brands" placeholder="e.g. Maruti Suzuki" value={form.brand} onChange={(e) => set("brand", e.target.value)} className="input" />
+          <datalist id="brands">{POPULAR_BRANDS.map(b => <option key={b} value={b} />)}</datalist>
+        </Field>
+        <Field label="Model"><input placeholder="e.g. Swift" value={form.model} onChange={(e) => set("model", e.target.value)} className="input" /></Field>
+        <Field label="Variant"><input placeholder="e.g. VXI" value={form.variant} onChange={(e) => set("variant", e.target.value)} className="input" /></Field>
+        <Field label="Year"><input type="number" placeholder="e.g. 2021" value={form.year} onChange={(e) => set("year", parseInt(e.target.value || "0", 10))} className="input" /></Field>
+        <Field label="Price (₹ Lakhs)"><input type="number" step="0.01" placeholder="e.g. 5.50" value={form.price} onChange={(e) => set("price", parseFloat(e.target.value || "0"))} className="input" /></Field>
+        <Field label="Mileage (km)"><input type="number" placeholder="e.g. 45000" value={form.mileage_km} onChange={(e) => set("mileage_km", parseInt(e.target.value || "0", 10))} className="input" /></Field>
         <Field label="Fuel type">
           <select value={form.fuel_type} onChange={(e) => set("fuel_type", e.target.value)} className="input">
             {FUEL_TYPES.map((f) => <option key={f} value={f}>{cap(f)}</option>)}
@@ -90,10 +93,16 @@ export default function CarForm({
             {BODY_TYPES.map((b) => <option key={b} value={b}>{cap(b)}</option>)}
           </select>
         </Field>
-        <Field label="Color"><input value={form.color} onChange={(e) => set("color", e.target.value)} className="input" /></Field>
-        <Field label="Owners"><input type="number" min={1} value={form.owners_count} onChange={(e) => set("owners_count", parseInt(e.target.value || "1", 10))} className="input" /></Field>
-        <Field label="City"><input value={form.location_city} onChange={(e) => set("location_city", e.target.value)} className="input" /></Field>
-        <Field label="Registration number (admin only)"><input value={form.registration_number} onChange={(e) => set("registration_number", e.target.value)} className="input" /></Field>
+        <Field label="Color">
+          <input list="colors" placeholder="e.g. White" value={form.color} onChange={(e) => set("color", e.target.value)} className="input" />
+          <datalist id="colors">{POPULAR_COLORS.map(c => <option key={c} value={c} />)}</datalist>
+        </Field>
+        <Field label="Owners"><input type="number" min={1} placeholder="e.g. 1" value={form.owners_count} onChange={(e) => set("owners_count", parseInt(e.target.value || "1", 10))} className="input" /></Field>
+        <Field label="City">
+          <input list="cities" placeholder="e.g. Mumbai" value={form.location_city} onChange={(e) => set("location_city", e.target.value)} className="input" />
+          <datalist id="cities">{POPULAR_CITIES.map(c => <option key={c} value={c} />)}</datalist>
+        </Field>
+        <Field label="Registration number (admin only)"><input placeholder="e.g. MH-02-AB-1234" value={form.registration_number} onChange={(e) => set("registration_number", e.target.value)} className="input" /></Field>
         <Field label="Status">
           <select value={form.status} onChange={(e) => set("status", e.target.value)} className="input">
             {STATUSES.map((s) => <option key={s} value={s}>{cap(s)}</option>)}

@@ -83,7 +83,7 @@ export default async function InventoryPage({ searchParams }: Props) {
             <a href="/inventory" className="mt-6 inline-block px-6 py-2.5 rounded-full bg-ink text-white text-sm font-semibold hover:bg-amber transition-colors shadow-md">Clear all filters</a>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
             {cars.map((car) => (
               <CarCard key={car.id} car={car} />
             ))}

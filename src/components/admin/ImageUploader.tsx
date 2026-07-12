@@ -18,18 +18,65 @@ export default function ImageUploader({ images, onChange }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const supabase = createClient();
 
+  const compressImage = (file: File): Promise<File> => {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = (event) => {
+        const img = new window.Image();
+        img.src = event.target?.result as string;
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          let { width, height } = img;
+          const MAX_SIZE = 1600;
+
+          if (width > height && width > MAX_SIZE) {
+            height = Math.round((height * MAX_SIZE) / width);
+            width = MAX_SIZE;
+          } else if (height > width && height > MAX_SIZE) {
+            width = Math.round((width * MAX_SIZE) / height);
+            height = MAX_SIZE;
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return resolve(file);
+
+          ctx.drawImage(img, 0, 0, width, height);
+          canvas.toBlob(
+            (blob) => {
+              if (!blob) return resolve(file);
+              const newFile = new File([blob], file.name.replace(/\.[^/.]+$/, ".jpg"), {
+                type: "image/jpeg",
+              });
+              resolve(newFile);
+            },
+            "image/jpeg",
+            0.7 // 70% quality compression
+          );
+        };
+        img.onerror = () => resolve(file); // fallback on error
+      };
+      reader.onerror = () => resolve(file); // fallback on error
+    });
+  };
+
   const handleFiles = async (files: FileList | null) => {
     if (!files || files.length === 0) return;
     setUploading(true);
     setError("");
     const uploaded: string[] = [];
     try {
-      for (const file of Array.from(files)) {
-        const ext = file.name.split(".").pop();
-        const path = `${crypto.randomUUID()}.${ext}`;
+      for (const rawFile of Array.from(files)) {
+        // Compress the image before uploading
+        const file = await compressImage(rawFile);
+        
+        const path = `${crypto.randomUUID()}.jpg`;
         const { error: uploadError } = await supabase.storage.from("car-images").upload(path, file, {
           cacheControl: "3600",
           upsert: false,
+          contentType: "image/jpeg",
         });
         if (uploadError) throw uploadError;
         const { data } = supabase.storage.from("car-images").getPublicUrl(path);
@@ -61,23 +108,31 @@ export default function ImageUploader({ images, onChange }: Props) {
       {images.length > 0 && (
         <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 mt-2">
           {images.map((url, i) => (
-            <div key={url} className="relative rounded-lg overflow-hidden border border-paperDark group">
-              <img src={url} alt="" className="w-full h-20 object-cover" />
+            <div key={url} className={`relative rounded-xl overflow-hidden border-2 group ${i === 0 ? "col-span-2 row-span-2 border-amber shadow-sm" : "border-paperDark"}`}>
+              <img src={url} alt="" className={`w-full object-cover ${i === 0 ? "h-44" : "h-20"}`} />
+              
+              {/* Cover Image Badge */}
               {i === 0 && (
-                <span className="absolute top-1 left-1 rounded-full p-1 bg-amber">
-                  <Star size={10} className="text-ink fill-ink" />
-                </span>
+                <div className="absolute top-2 left-2 px-2.5 py-1 rounded-md bg-amber text-ink text-[10px] font-bold uppercase tracking-widest flex items-center gap-1 shadow-sm">
+                  <Star size={12} className="fill-ink text-ink" /> Cover
+                </div>
               )}
-              <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1">
+
+              {/* Hover Actions */}
+              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                 {i !== 0 && (
-                  <button type="button" onClick={() => makePrimary(url)} title="Make cover photo" className="p-1 rounded bg-white/90">
-                    <Star size={12} className="text-ink" />
+                  <button type="button" onClick={() => makePrimary(url)} title="Set as cover" className="px-2 py-1.5 rounded-lg bg-white/90 text-[10px] font-bold uppercase tracking-wider text-ink hover:bg-amber transition-colors">
+                    Set Cover
                   </button>
                 )}
-                <button type="button" onClick={() => move(i, -1)} title="Move left" className="p-1 rounded bg-white/90 text-xs">←</button>
-                <button type="button" onClick={() => move(i, 1)} title="Move right" className="p-1 rounded bg-white/90 text-xs">→</button>
-                <button type="button" onClick={() => remove(url)} title="Remove" className="p-1 rounded bg-white/90">
-                  <X size={12} className="text-brake" />
+                {i !== 0 && (
+                  <button type="button" onClick={() => move(i, -1)} title="Move left" className="p-1.5 rounded-lg bg-white/90 text-ink hover:bg-paperDark transition-colors">←</button>
+                )}
+                {i !== images.length - 1 && (
+                  <button type="button" onClick={() => move(i, 1)} title="Move right" className="p-1.5 rounded-lg bg-white/90 text-ink hover:bg-paperDark transition-colors">→</button>
+                )}
+                <button type="button" onClick={() => remove(url)} title="Remove" className="p-1.5 rounded-lg bg-brake/90 text-white hover:bg-brake transition-colors">
+                  <X size={14} strokeWidth={2.5} />
                 </button>
               </div>
             </div>
