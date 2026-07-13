@@ -65,7 +65,7 @@ export default function CarCard({ car }: { car: Car }) {
           )}
         </div>
         
-        <div onClick={(e) => e.preventDefault()} className="mt-3 pt-3 border-t border-paperDark/40">
+        <div className="mt-3 pt-3 border-t border-paperDark/40">
           <CompareToggle carId={car.id} />
         </div>
       </div>
