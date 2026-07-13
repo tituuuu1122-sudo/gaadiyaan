@@ -1,5 +1,14 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { createClient as createSupabaseClient } from "@supabase/supabase-js";
+
+// For public data fetching in Server Components (especially for statically generated / ISR pages)
+export function createAnonClient() {
+  return createSupabaseClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+  );
+}
 
 // Server-side Supabase client for use in Server Components, Server Actions,
 // and Route Handlers. Reads/writes the auth session via Next.js cookies.

@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createAnonClient } from "@/lib/supabase/server";
 import CarCard from "@/components/CarCard";
 import FilterSidebar from "@/components/FilterSidebar";
 import SortSelect from "@/components/SortSelect";
@@ -13,7 +13,7 @@ interface Props {
 }
 
 export default async function InventoryPage({ searchParams }: Props) {
-  const supabase = createClient();
+  const supabase = createAnonClient();
 
   const page = Math.max(1, parseInt(searchParams.page ?? "1", 10) || 1);
   const from = (page - 1) * PAGE_SIZE;

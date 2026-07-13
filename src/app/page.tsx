@@ -1,14 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Search, ArrowRight } from "lucide-react";
-import { createClient } from "@/lib/supabase/server";
+import { createAnonClient } from "@/lib/supabase/server";
 import CarCard from "@/components/CarCard";
 import type { Car } from "@/lib/types";
 
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const supabase = createClient();
+  const supabase = createAnonClient();
   const { count } = await supabase.from("cars").select("*", { count: "exact", head: true });
 
   const { data: featured } = await supabase

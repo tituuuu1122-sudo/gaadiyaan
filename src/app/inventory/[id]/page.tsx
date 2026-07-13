@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
-import { createClient } from "@/lib/supabase/server";
+import { createAnonClient } from "@/lib/supabase/server";
 import ImageGallery from "@/components/ImageGallery";
 import SpecTable from "@/components/SpecTable";
 import StatusBadge from "@/components/StatusBadge";
@@ -18,7 +18,7 @@ interface Props {
 }
 
 async function getCar(id: string) {
-  const supabase = createClient();
+  const supabase = createAnonClient();
   const { data } = await supabase.from("cars").select("*, car_images(*)").eq("id", id).single();
   return data as Car | null;
 }
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CarDetailPage({ params }: Props) {
-  const supabase = createClient();
+  const supabase = createAnonClient();
   const car = await getCar(params.id);
   if (!car) notFound();
 

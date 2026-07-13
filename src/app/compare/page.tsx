@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { createClient } from "@/lib/supabase/server";
+import { createAnonClient } from "@/lib/supabase/server";
 import { formatPrice, formatKm, primaryImage, cap } from "@/lib/utils";
 import type { Car } from "@/lib/types";
 
@@ -36,7 +36,7 @@ export default async function ComparePage({ searchParams }: Props) {
     );
   }
 
-  const supabase = createClient();
+  const supabase = createAnonClient();
   const { data } = await supabase.from("cars").select("*, car_images(*)").in("id", ids);
   const cars = (data ?? []) as Car[];
 
