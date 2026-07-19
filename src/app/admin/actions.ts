@@ -134,3 +134,12 @@ export async function updateCarStatus(id: string, status: Car["status"]) {
   revalidatePath("/inventory");
   revalidatePath("/admin/cars");
 }
+
+export async function toggleCarFeaturedStatus(id: string, is_featured: boolean) {
+  const supabase = createClient();
+  const { error } = await supabase.from("cars").update({ is_featured }).eq("id", id);
+  if (error) throw new Error(error.message);
+  revalidatePath("/");
+  revalidatePath("/inventory");
+  revalidatePath("/admin/featured");
+}

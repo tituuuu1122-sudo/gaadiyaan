@@ -9,6 +9,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <nav className="flex items-center flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
           <Link href="/admin" className="text-ink hover:text-amber transition-colors px-2 py-1 -ml-2 sm:ml-0">Dashboard</Link>
           <Link href="/admin/cars" className="text-ink/60 hover:text-amber transition-colors px-2 py-1">Inventory</Link>
+          <Link href="/admin/featured" className="text-ink/60 hover:text-amber transition-colors px-2 py-1">Featured</Link>
           <Link href="/admin/inquiries" className="text-ink/60 hover:text-amber transition-colors px-2 py-1">Inquiries</Link>
         </nav>
         <form action={signOut} className="self-start sm:self-auto mt-2 sm:mt-0">

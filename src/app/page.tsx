@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Search, ArrowRight } from "lucide-react";
 import { createAnonClient } from "@/lib/supabase/server";
 import CarCard from "@/components/CarCard";
+import FeaturedCarousel from "@/components/FeaturedCarousel";
 import type { Car } from "@/lib/types";
 
 export const revalidate = 60;
@@ -62,27 +63,25 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="px-4 md:px-8 py-20 md:py-32 max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+      <section className="py-20 md:py-32 bg-[#050505] overflow-hidden">
+        <div className="px-4 md:px-8 max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between mb-8 md:mb-12 gap-4">
           <div>
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-ink tracking-tight">Featured Vehicles</h2>
-            <p className="text-ink/60 mt-3 text-base">Handpicked selections from our premium inventory.</p>
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-white tracking-tight">Featured Vehicles</h2>
+            <p className="text-white/60 mt-3 text-base">Handpicked selections from our premium inventory.</p>
           </div>
-          <Link href="/inventory" className="group flex items-center gap-2 text-sm font-semibold text-ink hover:text-amber transition-colors pb-1">
+          <Link href="/inventory" className="group flex items-center gap-2 text-sm font-semibold text-white hover:text-amber transition-colors pb-1">
             View all inventory <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
         
         {cars.length === 0 ? (
-          <div className="py-16 text-center bg-paper border border-paperDark/50 rounded-3xl">
-            <p className="text-ink/50 font-medium">No featured vehicles currently available.</p>
+          <div className="px-4 md:px-8 max-w-7xl mx-auto">
+            <div className="py-16 text-center bg-white/5 border border-white/10 rounded-3xl">
+              <p className="text-white/50 font-medium">No featured vehicles currently available.</p>
+            </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
-            {cars.map((car) => (
-              <CarCard key={car.id} car={car} />
-            ))}
-          </div>
+          <FeaturedCarousel cars={cars} />
         )}
       </section>
     </div>
